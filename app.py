@@ -106,12 +106,14 @@ api_key = os.getenv("LLM_API_KEY", "").strip()
 all_ready = all(MODULES_STATUS.values()) and bool(api_key)
 
 
+
 @st.cache_resource(show_spinner=False)
 def init_vector_store():
-    if load_documents is None or build_or_load_vector_store is None:
+    if load_and_chunk_docs is None or build_or_load_vector_store is None:
         return None
-    chunks = load_documents("data")
+    chunks = load_and_chunk_docs(data_dir="data", chunk_size=700, overlap=120)
     return build_or_load_vector_store(chunks)
+
 
 
 
