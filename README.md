@@ -10,9 +10,6 @@
 **Assistant intelligent basé sur l'architecture RAG (Retrieval-Augmented Generation)**  
 Répond aux questions techniques récurrentes des étudiants (procédures TP, installation d'environnements, dépannage) à partir d'une base de connaissances interne.
 
-**Réalisé par :**  
-**Halima** (`@halimaz09`) • **Najiba** (`@najibatd`) • **Ayat** (`@ayatalaoui`)
-
 </div>
 
 ---
