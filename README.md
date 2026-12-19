@@ -10,6 +10,11 @@
 **Assistant intelligent basé sur l'architecture RAG (Retrieval-Augmented Generation)**  
 Répond aux questions techniques récurrentes des étudiants (procédures TP, installation d'environnements, dépannage) à partir d'une base de connaissances interne.
 
+**Réalisé par :**  
+**Halima El Bekkaoui** (`SMI0040/24` • `@halimaz09`)  
+**Najiba Taoud** (`SMI0037/23` • `@najibatd`)  
+**Ayat Alaoui Abou El Barakate** (`SMI0034/24` • `@ayatalaoui`)
+
 </div>
 
 ---
@@ -35,7 +40,6 @@ Répond aux questions techniques récurrentes des étudiants (procédures TP, in
    │  data/procedures_tp.md   │        │   load_documents("data") │        │  Embeddings & Indexation │
    │   (Markdown interne)     │        │  Découpage en "chunks"   │        │   (ChromaDB / FAISS)     │
    └──────────────────────────┘        └──────────────────────────┘        └────────────┬─────────────┘
-                                             Responsable : Najiba                       │
                                                                                         │ Index stocké
                                                                                         ▼ (ignoré par Git)
 ╔══════════════════════════════════════════════════════════════════════════════════════════╗
@@ -48,8 +52,7 @@ Répond aux questions techniques récurrentes des étudiants (procédures TP, in
    │   Interface Streamlit    │ Question│ retrieve_context(q, k=4) │Contexte│ generate_answer(q, ctx)  │
    │  & Session History       │        │  Top-k passages trouvés  │ + Prompt│  API Key (.env sécurisé) │
    └────────────▲─────────────┘        └──────────────────────────┘        └────────────┬─────────────┘
-                │                       Responsable : Ayat                              │
+                │                                                                       │
                 │                                                                       │
                 └───────────────────────────────────────────────────────────────────────┘
                                     Réponse finale affichée dans le chat
-                                            Responsable : Halima
