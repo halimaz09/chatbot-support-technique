@@ -2,19 +2,6 @@
 
 Assistant pour répondre aux questions récurrentes des étudiants (procédures TP, installation d'environnements) à partir d'une base de connaissances interne.
 
-## Équipe
-- Halima
-- Najiba
-- Ayat
-
-## Lancement
-1. `pip install -r requirements.txt`
-2. Copier `.env.example` vers `.env` et renseigner `LLM_API_KEY`
-3. `streamlit run app.py`
-4. # Chatbot Support Technique Interne (RAG)
-
-Assistant pour répondre aux questions récurrentes des étudiants (procédures TP, installation d'environnements) à partir d'une base de connaissances interne.
-
 ## Structure du projet
 
 ```text
@@ -30,4 +17,3 @@ chatbot-support-technique/
     ├── loader.py           # Chargement et chunking des documents
     ├── vector_store.py     # Embeddings et recherche vectorielle
     └── llm.py              # Génération de réponses via LLM
-
