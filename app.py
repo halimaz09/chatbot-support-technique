@@ -12,7 +12,7 @@ MODULES_STATUS = {
 }
 
 try:
-    from src.loader import load_documents
+    from src.loader import load_and_chunk_docs
     MODULES_STATUS["loader"] = True
 except Exception:
     load_documents = None
