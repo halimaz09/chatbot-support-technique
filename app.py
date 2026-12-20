@@ -15,7 +15,7 @@ try:
     from src.loader import load_and_chunk_docs
     MODULES_STATUS["loader"] = True
 except Exception:
-    load_documents = None
+    load_and_chunk_docs = None
 
 try:
     from src.vector_store import build_or_load_vector_store, retrieve_context
