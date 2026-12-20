@@ -10,10 +10,13 @@
 **Assistant intelligent basé sur l'architecture RAG (Retrieval-Augmented Generation)**  
 Répond aux questions techniques récurrentes des étudiants (procédures TP, installation d'environnements, dépannage) à partir d'une base de connaissances interne.
 
-**Réalisé par :**  
-**Halima El Bekkaoui** (`SMI0040/24` • `@halimaz09`)  
-**Najiba Taoud** (`SMI0037/23` • `@najibatd`)  
-**Ayat Alaoui Abou El Barakate** (`SMI0034/24` • `@ayatalaoui`)
+## Encadrement & Équipe
+
+- **Encadrant :** Essaid El Haji
+- **Équipe projet :**
+  - Halima El Bekkaoui (`SMI0040/24`)
+  - Najiba Taoud (`SMI0037/23`)
+  - Ayat Alaoui Abou El Barakate (`SMI0034/24`)
 
 </div>
 
