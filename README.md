@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛠️ Chatbot Support Technique Interne (RAG)
+#  Chatbot Support Technique Interne (RAG)
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
@@ -22,7 +22,7 @@ Répond aux questions techniques récurrentes des étudiants (procédures TP, in
 
 ---
 
-## 🎯 Objectifs du projet
+##  Objectifs du projet
 - Centraliser la documentation technique interne (`data/`) dans une base interrogeable en langage naturel.
 - Éviter les hallucinations du LLM en ancrant chaque réponse dans les procédures réelles du projet.
 - Offrir une interface web interactive, fluide et résiliente via **Streamlit**.
@@ -30,7 +30,7 @@ Répond aux questions techniques récurrentes des étudiants (procédures TP, in
 
 ---
 
-## 🏗️ Architecture Complète du Pipeline RAG
+##  Architecture Complète du Pipeline RAG
 
 ```text
 ╔══════════════════════════════════════════════════════════════════════════════════════════╗
@@ -38,7 +38,7 @@ Répond aux questions techniques récurrentes des étudiants (procédures TP, in
 ╚══════════════════════════════════════════════════════════════════════════════════════════╝
 
    ┌──────────────────────────┐        ┌──────────────────────────┐        ┌──────────────────────────┐
-   │    📁 Base documentaire   │        │    📄 Ingestion / Split  │        │   🧠 Vector Store (DB)   │
+   │     Base documentair e   │        │     Ingestion / Split    │        │      Vector Store (DB)   │
    │  data/install_env.md     │ ─────► │      src/loader.py       │ ─────► │    src/vector_store.py   │
    │  data/procedures_tp.md   │        │   load_documents("data") │        │  Embeddings & Indexation │
    │   (Markdown interne)     │        │  Découpage en "chunks"   │        │   (ChromaDB / FAISS)     │
@@ -50,7 +50,7 @@ Répond aux questions techniques récurrentes des étudiants (procédures TP, in
 ╚══════════════════════════════════════════════════════════════════════════════════════════╝
 
    ┌──────────────────────────┐        ┌──────────────────────────┐        ┌──────────────────────────┐
-   │  👤 Utilisateur (Chat)   │        │   🔍 Recherche Sémantique│        │    🤖 Génération LLM     │
+   │   Utilisateur (Chat)     │        │    Recherche Sémantique  │        │     Génération LLM       │
    │         app.py           │ ─────► │    src/vector_store.py   │ ─────► │       src/llm.py         │
    │   Interface Streamlit    │ Question│ retrieve_context(q, k=4) │Contexte│ generate_answer(q, ctx)  │
    │  & Session History       │        │  Top-k passages trouvés  │ + Prompt│  API Key (.env sécurisé) │
