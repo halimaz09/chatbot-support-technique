@@ -14,3 +14,18 @@
 ## Erreurs fréquentes
 - `ModuleNotFoundError` : vérifier que l'environnement virtuel est activé.
 - Clé API manquante : vérifier la présence des variables dans `.env`.
+
+## Installer Python
+Télécharger Python 3.10 ou supérieur sur python.org et cocher « Add Python to PATH ».
+
+## Installer Git et VS Code
+Télécharger Git sur git-scm.com et VS Code sur code.visualstudio.com.
+
+## Erreur « python n'est pas reconnu »
+Réinstaller Python en cochant « Add Python to PATH », puis rouvrir le terminal.
+
+## PowerShell bloque l'activation
+Exécuter :
+```
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
