@@ -1,4 +1,3 @@
-```markdown
 # Chatbot de Support Technique IA (RAG)
 
 Assistant de support technique interne qui répond aux questions à partir de documents Markdown, grâce à une approche **RAG** (Retrieval-Augmented Generation).
@@ -36,7 +35,6 @@ chatbot-support-technique/
 ├── .env.example        # Modèle de configuration
 ├── requirements.txt    # Dépendances
 └── README.md
-
 ```
 
 ## Installation
@@ -44,7 +42,7 @@ chatbot-support-technique/
 **Prérequis :** Python 3.9 ou plus, et une clé API [Groq](https://console.groq.com).
 
 ```bash
-git clone [https://github.com/halimaz09/chatbot-support-technique.git](https://github.com/halimaz09/chatbot-support-technique.git)
+git clone https://github.com/halimaz09/chatbot-support-technique.git
 cd chatbot-support-technique
 
 python -m venv venv
@@ -52,7 +50,6 @@ venv\Scripts\activate        # Windows
 # source venv/bin/activate   # Linux / macOS
 
 pip install -r requirements.txt
-
 ```
 
 ## Configuration
@@ -62,12 +59,10 @@ Copiez le fichier d’exemple, puis ajoutez votre clé API :
 ```bash
 copy .env.example .env       # Windows
 # cp .env.example .env       # Linux / macOS
-
 ```
 
 ```env
-GROQ_API_KEY=votre_cle_api
-
+LLM_API_KEY=votre_cle_api
 ```
 
 > **Important :** Ne publiez jamais votre fichier `.env` sur GitHub.
@@ -76,7 +71,6 @@ GROQ_API_KEY=votre_cle_api
 
 ```bash
 streamlit run app.py
-
 ```
 
 ## Ajouter des documents
@@ -94,16 +88,12 @@ Placez vos fichiers `.md` directement dans `data/` (les sous-dossiers sont ignor
 
 > **Note :** Le premier lancement peut être plus long, car le modèle d’embeddings (`all-MiniLM-L6-v2`) doit être téléchargé.
 
-## Encadrement & Équipe
+## Encadrement et équipe
 
-* **Encadrant :** Essaid El Haji
-* **Équipe projet :**
-* Halima El Bekkaoui (`SMI0040/24`)
-* Najiba Taoud (`SMI0037/23`)
-* Ayat Alaoui Abou El Barakate (`SMI0034/24`)
+**Encadrant :** Essaid El Haji
 
+**Équipe projet :**
 
-
-```
-
-```
+- Halima El Bekkaoui (`SMI0040/24`)
+- Najiba Taoud (`SMI0037/23`)
+- Ayat Alaoui Abou El Barakate (`SMI0034/24`)
