@@ -1,61 +1,109 @@
-<div align="center">
+```markdown
+# Chatbot de Support Technique IA (RAG)
 
-#  Chatbot Support Technique Interne (RAG)
+Assistant de support technique interne qui répond aux questions à partir de documents Markdown, grâce à une approche **RAG** (Retrieval-Augmented Generation).
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Architecture](https://img.shields.io/badge/Architecture-RAG-00C853?style=for-the-badge)
-![GitHub](https://img.shields.io/badge/GitHub-Collaboratif-181717?style=for-the-badge&logo=github&logoColor=white)
+## Fonctionnalités
 
-**Assistant intelligent basé sur l'architecture RAG (Retrieval-Augmented Generation)**  
-Répond aux questions techniques récurrentes des étudiants (procédures TP, installation d'environnements, dépannage) à partir d'une base de connaissances interne.
+- Chargement automatique des fichiers `.md` du dossier `data/`
+- Découpage des documents par titres, puis en blocs avec chevauchement
+- Recherche sémantique avec **FAISS**
+- Réponses générées par un LLM via l’API **Groq**, à partir du contexte retrouvé
+- Consigne stricte de ne rien inventer et de répondre dans la langue de la question
+
+## Fonctionnement
+
+1. **Chargement (`loader.py`)** : découpage par titres (`#` à `###`), blocs de 700 caractères maximum, avec un chevauchement de 120.
+2. **Indexation (`vector_store.py`)** : embeddings `all-MiniLM-L6-v2`, normalisés (L2), stockés dans un index `IndexFlatIP` (similarité cosinus).
+3. **Recherche** : sélection des passages les plus proches de la question, avec leur source et leur section.
+4. **Génération (`llm.py`)** : modèle `openai/gpt-oss-20b` sur Groq (`temperature=0.2`, `max_tokens=1024`).
+
+## Technologies
+
+Python · Streamlit · Groq · Sentence-Transformers · FAISS · NumPy
+
+## Structure du projet
+
+```text
+chatbot-support-technique/
+├── data/               # Documents de support (.md)
+├── src/
+│   ├── __init__.py
+│   ├── llm.py          # Génération des réponses
+│   ├── loader.py       # Chargement et découpage
+│   └── vector_store.py # Embeddings et recherche
+├── app.py              # Application principale (Streamlit)
+├── .env.example        # Modèle de configuration
+├── requirements.txt    # Dépendances
+└── README.md
+
+```
+
+## Installation
+
+**Prérequis :** Python 3.9 ou plus, et une clé API [Groq](https://console.groq.com).
+
+```bash
+git clone [https://github.com/halimaz09/chatbot-support-technique.git](https://github.com/halimaz09/chatbot-support-technique.git)
+cd chatbot-support-technique
+
+python -m venv venv
+venv\Scripts\activate        # Windows
+# source venv/bin/activate   # Linux / macOS
+
+pip install -r requirements.txt
+
+```
+
+## Configuration
+
+Copiez le fichier d’exemple, puis ajoutez votre clé API :
+
+```bash
+copy .env.example .env       # Windows
+# cp .env.example .env       # Linux / macOS
+
+```
+
+```env
+GROQ_API_KEY=votre_cle_api
+
+```
+
+> **Important :** Ne publiez jamais votre fichier `.env` sur GitHub.
+
+## Lancement
+
+```bash
+streamlit run app.py
+
+```
+
+## Ajouter des documents
+
+Placez vos fichiers `.md` directement dans `data/` (les sous-dossiers sont ignorés), avec des titres clairs (`#`, `##`, `###`), puis redémarrez l’application.
+
+## Dépannage
+
+| Problème | Solution |
+| --- | --- |
+| `Data directory not found` | Lancez la commande depuis la racine du projet |
+| `Aucun document disponible` | Ajoutez au moins un fichier `.md` non vide dans `data/` |
+| Erreur d’authentification Groq | Vérifiez votre clé dans le fichier `.env` |
+| `ModuleNotFoundError` | Activez l’environnement virtuel et réinstallez les dépendances |
+
+> **Note :** Le premier lancement peut être plus long, car le modèle d’embeddings (`all-MiniLM-L6-v2`) doit être téléchargé.
 
 ## Encadrement & Équipe
 
-- **Encadrant :** Essaid El Haji
-- **Équipe projet :**
-  - Halima El Bekkaoui (`SMI0040/24`)
-  - Najiba Taoud (`SMI0037/23`)
-  - Ayat Alaoui Abou El Barakate (`SMI0034/24`)
+* **Encadrant :** Essaid El Haji
+* **Équipe projet :**
+* Halima El Bekkaoui (`SMI0040/24`)
+* Najiba Taoud (`SMI0037/23`)
+* Ayat Alaoui Abou El Barakate (`SMI0034/24`)
 
-</div>
 
----
 
-##  Objectifs du projet
-- Centraliser la documentation technique interne (`data/`) dans une base interrogeable en langage naturel.
-- Éviter les hallucinations du LLM en ancrant chaque réponse dans les procédures réelles du projet.
-- Offrir une interface web interactive, fluide et résiliente via **Streamlit**.
-- Organiser le projet de manière modulaire pour faciliter le travail collaboratif sur GitHub.
+```
 
----
-
-##  Architecture Complète du Pipeline RAG
-
-```text
-╔══════════════════════════════════════════════════════════════════════════════════════════╗
-║                        1. PHASE D'INGESTION & INDEXATION (Offline)                       ║
-╚══════════════════════════════════════════════════════════════════════════════════════════╝
-
-   ┌──────────────────────────┐        ┌──────────────────────────┐        ┌──────────────────────────┐
-   │     Base documentair e   │        │     Ingestion / Split    │        │      Vector Store (DB)   │
-   │  data/install_env.md     │ ─────► │      src/loader.py       │ ─────► │    src/vector_store.py   │
-   │  data/procedures_tp.md   │        │   load_documents("data") │        │  Embeddings & Indexation │
-   │   (Markdown interne)     │        │  Découpage en "chunks"   │        │   (ChromaDB / FAISS)     │
-   └──────────────────────────┘        └──────────────────────────┘        └────────────┬─────────────┘
-                                                                                        │ Index stocké
-                                                                                        ▼ (ignoré par Git)
-╔══════════════════════════════════════════════════════════════════════════════════════════╗
-║                       2. PHASE DE REQUÊTE & GÉNÉRATION (Online)                          ║
-╚══════════════════════════════════════════════════════════════════════════════════════════╝
-
-   ┌──────────────────────────┐        ┌──────────────────────────┐        ┌──────────────────────────┐
-   │   Utilisateur (Chat)     │        │    Recherche Sémantique  │        │     Génération LLM       │
-   │         app.py           │ ─────► │    src/vector_store.py   │ ─────► │       src/llm.py         │
-   │   Interface Streamlit    │ Question│ retrieve_context(q, k=4) │Contexte│ generate_answer(q, ctx)  │
-   │  & Session History       │        │  Top-k passages trouvés  │ + Prompt│  API Key (.env sécurisé) │
-   └────────────▲─────────────┘        └──────────────────────────┘        └────────────┬─────────────┘
-                │                                                                       │
-                │                                                                       │
-                └───────────────────────────────────────────────────────────────────────┘
-                                    Réponse finale affichée dans le chat
+```
