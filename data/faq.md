@@ -1,36 +1,33 @@
 
-# Frequently Asked Questions
+# Foire Aux Questions (FAQ)
 
-## Question 1: What is Python?
+## Question 1 : Qu'est-ce que Python ?
 
-Answer:
-Python is a programming language used
-to develop applications and scripts.
+**Réponse :** Python est un langage de programmation utilisé pour développer des applications et des scripts.
 
-## Question 2: How can I check my Python version?
+## Question 2 : Comment vérifier la version de Python installée ?
 
-Answer:
-Open the terminal and execute:
+**Réponse :** Ouvrez le terminal et exécutez la commande suivante :
 
 ```bash
 python --version
 ```
 
-## Question 3: What is Visual Studio Code?
+## Question 3 : Qu'est-ce que Visual Studio Code ?
 
-Answer:
-Visual Studio Code is a code editor
-used to write and manage programming projects.
+**Réponse :** Visual Studio Code est un éditeur de code utilisé pour écrire et gérer des projets de programmation.
 
-## Question 4: What is a virtual environment?
+## Question 4 : Qu'est-ce qu'un environnement virtuel ?
 
-Answer:
-A virtual environment is an isolated
-Python environment used to manage
-project dependencies.
+**Réponse :** Un environnement virtuel est un environnement Python isolé, utilisé pour gérer les dépendances d'un projet.
 
-## Question 5: How can I install libraries?
+## Question 5 : Comment installer des bibliothèques Python ?
 
-Answer:
-Use the pip install command
-followed by the library name.
+**Réponse :** Utilisez la commande `pip install` suivie du nom de la bibliothèque à installer.
+
+**Exemple :**
+
+```bash
+pip install numpy
+```
+
